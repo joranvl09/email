@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Template Editor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --radius: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            min-height: 90vh;
+        }
+
+        .app-header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .app-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .settings-btn {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            transition: background 0.2s ease;
+        }
+
+        .settings-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .main-content {
+            display: flex;
+            height: calc(90vh - 80px);
+        }
+
+        /* Linker sectie - Templates */
+        .template-section {
+            flex: 7;
+            padding: 25px;
+            background: var(--light);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .template-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .template-dropdown {
+            position: relative;
+        }
+
+        .template-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: background 0.2s ease;
+        }
+
+        .template-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            min-width: 250px;
+            z-index: 1000;
+            display: none;
+            border: 1px solid var(--border);
+        }
+
+        .dropdown-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-item:hover {
+            background: var(--light);
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .template-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .template-textarea {
+            flex: 1;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: none;
+            transition: border-color 0.2s ease;
+            background: white;
+        }
+
+        .template-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #047857;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--dark);
+        }
+
+        .btn-outline:hover {
+            background: var(--light);
+        }
+
+        /* Rechter sectie - Voorbeeldzinnen */
+        .sentences-section {
+            flex: 3;
+            padding: 25px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .sentences-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .sentence-item {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px;
+            cursor: grab;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .sentence-item:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .sentence-item:active {
+            cursor: grabbing;
+        }
+
+        .sentence-item.dragging {
+            opacity: 0.5;
+        }
+
+        /* Modal Styling */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .modal-body {
+            padding: 25px;
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .template-edit-item, .sentence-edit-item {
+            margin-bottom: 20px;
+        }
+
+        .edit-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .edit-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color 0.2s ease;
+        }
+
+        .edit-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .edit-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .edit-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .modal-actions {
+            padding: 20px 25px;
+            background: var(--light);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Success message */
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #059669;
+            color: white;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 3000;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .template-section, .sentences-section {
+                flex: none;
+            }
+            
+            .sentences-container {
+                max-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="app-title">Email Template Editor</h1>
+            <button class="settings-btn" onclick="openSettings()">
+                ⚙️ Instellingen
+            </button>
+        </header>
+
+        <main class="main-content">
+            <!-- Linker sectie - Templates -->
+            <section class="template-section">
+                <div class="template-controls">
+                    <div class="template-dropdown">
+                        <button class="template-btn" onclick="toggleDropdown()">
+                            📋 Templates ▼
+                        </button>
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <div class="dropdown-item" onclick="selectTemplate(1)">Template 1 - Project Update</div>
+                            <div class="dropdown-item" onclick="selectTemplate(2)">Template 2 - Afspraak Bevestiging</div>
+                            <div class="dropdown-item" onclick="selectTemplate(3)">Template 3 - Team Update</div>
+                            <div class="dropdown-item" onclick="selectTemplate(4)">Template 4 - Klant Contact</div>
+                            <div class="dropdown-item" onclick="selectTemplate(5)">Template 5 - Vergadering</div>
+                            <div class="dropdown-item" onclick="selectTemplate(6)">Template 6 - Product Update</div>
+                            <div class="dropdown-item" onclick="selectTemplate(7)">Template 7 - Uitnodiging</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="template-area">
+                    <textarea class="template-textarea" id="textVak" placeholder="Selecteer een template of sleep voorbeeldzinnen hierheen..."></textarea>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-success" onclick="copyText()">
+                            📋 Kopieer
+                        </button>
+                        <button class="btn btn-outline" onclick="clearText()">
+                            🗑️ Wissen
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rechter sectie - Voorbeeldzinnen -->
+            <section class="sentences-section">
+                <h2 class="section-title">Voorbeeldzinnen</h2>
+                <p class="section-subtitle">
+                    Sleep zinnen naar het tekstvak om ze toe te voegen
+                </p>
+                
+                <div class="sentences-container" id="sentencesContainer">
+                    <!-- Zinnen worden hier dynamisch geladen -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Instellingen</h2>
+                <button class="close-btn" onclick="closeSettings()">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('templates')">Templates</button>
+                    <button class="tab-btn" onclick="switchTab('sentences')">Voorbeeldzinnen</button>
+                </div>
+
+                <div id="templatesTab" class="tab-content active">
+                    <div id="templatesEditContainer">
+                        <!-- Templates edit fields worden hier geladen -->
+                    </div>
+                </div>
+
+                <div id="sentencesTab" class="tab-content">
+                    <div id="sentencesEditContainer">
+                        <!-- Sentences edit fields worden hier geladen -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="resetToDefault()">
+                    🔄 Reset
+                </button>
+                <button class="btn btn-primary" onclick="saveSettings()">
+                    💾 Opslaan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        Instellingen opgeslagen!
+    </div>
+
+    <script>
+        // Standaard templates en zinnen
+        const defaultTemplates = {
+            1: `Beste collega's,
+
+Ik wil graag informeren naar de voortgang van het project.
+We naderen de deadline en moeten zeker weten dat alles op schema ligt.
+Laat mij alsjeblieft weten of er problemen zijn waar ik bij kan helpen.
+Samen kunnen we dit project tot een succes maken.
+Ik kijk uit naar jullie update.
+
+Met vriendelijke groet,
+Jan`,
+
+            2: `Geachte heer/mevrouw,
+
+Naar aanleiding van ons telefoongesprek van vandaag stuur ik u deze bevestiging.
+We hebben de afspraak gemaakt voor volgende week dinsdag om 14:00 uur.
+Graag ontmoet ik u op ons kantoor aan de Stationsstraat 123.
+Neem gerust uw documenten mee voor de bespreking.
+Mocht u onverhoopt verhinderd zijn, laat het ons dan tijdig weten.
+
+Hoogachtend,
+Maria`,
+
+            3: `Hallo team,
+
+Hierbij de wekelijkse update van onze afdeling.
+We hebben goede vooruitgang geboekt met de nieuwe implementatie.
+De feedback van klanten is overwegend positief geweest.
+Volgende week focussen we op de laatste aanpassingen.
+Bedankt voor jullie inzet en harde werk.
+
+Met vriendelijke groet,
+Peter`,
+
+            4: `Beste klant,
+
+Bedankt voor uw recente bestelling bij ons bedrijf.
+Uw bestelling is in behandeling en wordt momenteel verwerkt.
+U ontvangt binnen 24 uur een trackingnummer per email.
+Mocht u vragen hebben, neem dan contact op met onze service afdeling.
+We waarderen uw zaken en hopen u snel weer te mogen verwelkomen.
+
+Met vriendelijke groet,
+Lisa`,
+
+            5: `Beste leden,
+
+De volgende vergadering is gepland voor komende vrijdag.
+We bespreken dan de jaarcijfers en de toekomstige plannen.
+Graag ontmoeten we u in de grote vergaderzaal om 10:00 uur.
+De agenda en documenten zijn als bijlage toegevoegd.
+Laat ons weten als u niet aanwezig kunt zijn.
+
+Met vriendelijke groet,
+David`,
+
+            6: `Geachte relatie,
+
+Hierbij bieden wij u ons nieuwe productassortiment aan.
+We hebben verschillende innovatieve producten toegevoegd.
+Deze bieden unieke voordelen voor uw bedrijfsprocessen.
+In de bijlage vindt u onze complete catalogus.
+We staan klaar om al uw vragen te beantwoorden.
+
+Met vriendelijke groet,
+Sarah`,
+
+            7: `Beste vrienden,
+
+Graag nodigen wij u uit voor ons aanstaande evenement.
+Het belooft een memorabele avond te worden met speciale gasten.
+De locatie is ons nieuwe pand aan de Waterkant 45.
+De avond begint om 19:30 uur met een welkomstdrankje.
+Laat ons weten of u kunt komen zodat we de planning kunnen maken.
+
+Vriendelijke groet,
+Thomas`
+        };
+
+        const defaultSentences = [
+            "Ik hoop dat dit bericht u goed bereikt.",
+            "Graag zou ik uw feedback willen ontvangen.",
+            "We kijken uit naar onze verdere samenwerking.",
+            "Laat het ons weten als u vragen heeft.",
+            "Bij voorbaat dank voor uw medewerking.",
+            "We waarderen uw inzet en betrokkenheid.",
+            "Neem gerust contact op voor meer informatie."
+        ];
+
+        // Laad data van localStorage of gebruik standaard
+        let templates = JSON.parse(localStorage.getItem('emailTemplates')) || defaultTemplates;
+        let sentences = JSON.parse(localStorage.getItem('emailSentences')) || defaultSentences;
+
+        // Initialisatie
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSentences();
+            setupDragAndDrop();
+            selectTemplate(1);
+        });
+
+        // Laad voorbeeldzinnen in de UI
+        function loadSentences() {
+            const container = document.getElementById('sentencesContainer');
+            container.innerHTML = '';
+            
+            sentences.forEach((sentence, index) => {
+                const sentenceElement = document.createElement('div');
+                sentenceElement.className = 'sentence-item';
+                sentenceElement.draggable = true;
+                sentenceElement.textContent = sentence;
+                sentenceElement.setAttribute('data-index', index);
+                container.appendChild(sentenceElement);
+            });
+        }
+
+        // Drag and Drop functionaliteit - verbeterde versie
+        function setupDragAndDrop() {
+            let currentDraggedSentence = null;
+
+            // Drag start
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.classList.contains('sentence-item')) {
+                    currentDraggedSentence = e.target.textContent;
+                    e.target.classList.add('dragging');
+                    e.dataTransfer.setData('text/plain', currentDraggedSentence);
+                }
+            });
+
+            // Drag end
+            document.addEventListener('dragend', function(e) {
+                if (e.target.classList.contains('sentence-item')) {
+                    e.target.classList.remove('dragging');
+                    currentDraggedSentence = null;
+                }
+            });
+
+            const textVak = document.getElementById('textVak');
+            
+            // Drag over - verbeterde positie detectie
+            textVak.addEventListener('dragover', function(e) {
+                e.preventDefault();
+            });
+
+            // Drop - verbeterde insertie
+            textVak.addEventListener('drop', function(e) {
+                e.preventDefault();
+                const sentence = e.dataTransfer.getData('text/plain');
+                if (sentence) {
+                    const position = getLinePositionFromMouse(e);
+                    insertSentenceAtPosition(sentence, position);
+                }
+            });
+        }
+
+        // Bepaal regel positie vanaf muis
+        function getLinePositionFromMouse(e) {
+            const textarea = document.getElementById('textVak');
+            const rect = textarea.getBoundingClientRect();
+            const y = e.clientY - rect.top;
+            
+            const lineHeight = parseInt(getComputedStyle(textarea).lineHeight) || 20;
+            const paddingTop = parseInt(getComputedStyle(textarea).paddingTop);
+            
+            const relativeY = y - paddingTop;
+            const lineIndex = Math.max(0, Math.floor(relativeY / lineHeight));
+            
+            return lineIndex;
+        }
+
+        // Insert zin op specifieke positie
+        function insertSentenceAtPosition(sentence, lineIndex) {
+            const textarea = document.getElementById('textVak');
+            const lines = textarea.value.split('\n');
+            
+            // Zorg dat we niet buiten de grenzen gaan
+            lineIndex = Math.max(0, Math.min(lineIndex, lines.length));
+            
+            // Voeg de zin toe op de gespecificeerde positie
+            lines.splice(lineIndex, 0, sentence);
+            
+            // Update de textarea
+            textarea.value = lines.join('\n');
+        }
+
+        // Template functionaliteit
+        function toggleDropdown() {
+            const dropdown = document.getElementById('dropdownMenu');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function selectTemplate(number) {
+            document.getElementById('textVak').value = templates[number];
+            document.getElementById('dropdownMenu').style.display = 'none';
+        }
+
+        function copyText() {
+            const textarea = document.getElementById('textVak');
+            textarea.select();
+            document.execCommand('copy');
+            showSuccess('Tekst gekopieerd!');
+        }
+
+        function clearText() {
+            document.getElementById('textVak').value = '';
+        }
+
+        // Settings modal functionaliteit
+        function openSettings() {
+            document.getElementById('settingsModal').style.display = 'flex';
+            loadSettingsData();
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').style.display = 'none';
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+
+        function loadSettingsData() {
+            // Load templates edit fields
+            const templatesContainer = document.getElementById('templatesEditContainer');
+            templatesContainer.innerHTML = '';
+            
+            Object.keys(templates).forEach(key => {
+                const templateDiv = document.createElement('div');
+                templateDiv.className = 'template-edit-item';
+                templateDiv.innerHTML = `
+                    <label class="edit-label">Template ${key}</label>
+                    <textarea class="edit-textarea" id="template-${key}">${templates[key]}</textarea>
+                `;
+                templatesContainer.appendChild(templateDiv);
+            });
+
+            // Load sentences edit fields
+            const sentencesContainer = document.getElementById('sentencesEditContainer');
+            sentencesContainer.innerHTML = '';
+            
+            sentences.forEach((sentence, index) => {
+                const sentenceDiv = document.createElement('div');
+                sentenceDiv.className = 'sentence-edit-item';
+                sentenceDiv.innerHTML = `
+                    <label class="edit-label">Voorbeeldzin ${index + 1}</label>
+                    <input type="text" class="edit-input" id="sentence-${index}" value="${sentence}">
+                `;
+                sentencesContainer.appendChild(sentenceDiv);
+            });
+        }
+
+        function saveSettings() {
+            // Save templates
+            Object.keys(templates).forEach(key => {
+                templates[key] = document.getElementById(`template-${key}`).value;
+            });
+
+            // Save sentences
+            sentences = [];
+            for (let i = 0; i < 7; i++) {
+                const sentenceInput = document.getElementById(`sentence-${i}`);
+                if (sentenceInput) {
+                    sentences.push(sentenceInput.value);
+                }
+            }
+
+            localStorage.setItem('emailTemplates', JSON.stringify(templates));
+            localStorage.setItem('emailSentences', JSON.stringify(sentences));
+
+            loadSentences();
+            showSuccess('Instellingen opgeslagen!');
+            setTimeout(closeSettings, 1000);
+        }
+
+        function resetToDefault() {
+            if (confirm('Weet je zeker dat je alles wilt resetten naar standaard waarden?')) {
+                templates = {...defaultTemplates};
+                sentences = [...defaultSentences];
+                loadSettingsData();
+            }
+        }
+
+        function showSuccess(message) {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.textContent = message;
+            successMsg.style.display = 'block';
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.template-dropdown')) {
+                document.getElementById('dropdownMenu').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
