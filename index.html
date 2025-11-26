@@ -79,7 +79,6 @@
             height: calc(90vh - 80px);
         }
 
-        /* Linker sectie - Templates */
         .template-section {
             flex: 7;
             padding: 25px;
@@ -218,7 +217,6 @@
             background: var(--light);
         }
 
-        /* Rechter sectie - Voorbeeldzinnen */
         .sentences-section {
             flex: 3;
             padding: 25px;
@@ -270,7 +268,6 @@
             opacity: 0.5;
         }
 
-        /* Modal Styling */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -410,7 +407,6 @@
             border-top: 1px solid var(--border);
         }
 
-        /* Success message */
         .success-message {
             position: fixed;
             top: 20px;
@@ -425,7 +421,6 @@
             font-size: 0.9rem;
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
             .main-content {
                 flex-direction: column;
@@ -452,7 +447,6 @@
         </header>
 
         <main class="main-content">
-            <!-- Linker sectie - Templates -->
             <section class="template-section">
                 <div class="template-controls">
                     <div class="template-dropdown">
@@ -485,7 +479,6 @@
                 </div>
             </section>
 
-            <!-- Rechter sectie - Voorbeeldzinnen -->
             <section class="sentences-section">
                 <h2 class="section-title">Voorbeeldzinnen</h2>
                 <p class="section-subtitle">
@@ -499,7 +492,6 @@
         </main>
     </div>
 
-    <!-- Settings Modal -->
     <div class="modal-overlay" id="settingsModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -514,15 +506,11 @@
                 </div>
 
                 <div id="templatesTab" class="tab-content active">
-                    <div id="templatesEditContainer">
-                        <!-- Templates edit fields worden hier geladen -->
-                    </div>
+                    <div id="templatesEditContainer"></div>
                 </div>
 
                 <div id="sentencesTab" class="tab-content">
-                    <div id="sentencesEditContainer">
-                        <!-- Sentences edit fields worden hier geladen -->
-                    </div>
+                    <div id="sentencesEditContainer"></div>
                 </div>
             </div>
 
@@ -537,90 +525,20 @@
         </div>
     </div>
 
-    <!-- Success Message -->
     <div class="success-message" id="successMessage">
         Instellingen opgeslagen!
     </div>
 
     <script>
-        // Standaard templates en zinnen
+        // REPARATIE: Verbeterde template initialisatie
         const defaultTemplates = {
-            1: `Beste collega's,
-
-Ik wil graag informeren naar de voortgang van het project.
-We naderen de deadline en moeten zeker weten dat alles op schema ligt.
-Laat mij alsjeblieft weten of er problemen zijn waar ik bij kan helpen.
-Samen kunnen we dit project tot een succes maken.
-Ik kijk uit naar jullie update.
-
-Met vriendelijke groet,
-Jan`,
-
-            2: `Geachte heer/mevrouw,
-
-Naar aanleiding van ons telefoongesprek van vandaag stuur ik u deze bevestiging.
-We hebben de afspraak gemaakt voor volgende week dinsdag om 14:00 uur.
-Graag ontmoet ik u op ons kantoor aan de Stationsstraat 123.
-Neem gerust uw documenten mee voor de bespreking.
-Mocht u onverhoopt verhinderd zijn, laat het ons dan tijdig weten.
-
-Hoogachtend,
-Maria`,
-
-            3: `Hallo team,
-
-Hierbij de wekelijkse update van onze afdeling.
-We hebben goede vooruitgang geboekt met de nieuwe implementatie.
-De feedback van klanten is overwegend positief geweest.
-Volgende week focussen we op de laatste aanpassingen.
-Bedankt voor jullie inzet en harde werk.
-
-Met vriendelijke groet,
-Peter`,
-
-            4: `Beste klant,
-
-Bedankt voor uw recente bestelling bij ons bedrijf.
-Uw bestelling is in behandeling en wordt momenteel verwerkt.
-U ontvangt binnen 24 uur een trackingnummer per email.
-Mocht u vragen hebben, neem dan contact op met onze service afdeling.
-We waarderen uw zaken en hopen u snel weer te mogen verwelkomen.
-
-Met vriendelijke groet,
-Lisa`,
-
-            5: `Beste leden,
-
-De volgende vergadering is gepland voor komende vrijdag.
-We bespreken dan de jaarcijfers en de toekomstige plannen.
-Graag ontmoeten we u in de grote vergaderzaal om 10:00 uur.
-De agenda en documenten zijn als bijlage toegevoegd.
-Laat ons weten als u niet aanwezig kunt zijn.
-
-Met vriendelijke groet,
-David`,
-
-            6: `Geachte relatie,
-
-Hierbij bieden wij u ons nieuwe productassortiment aan.
-We hebben verschillende innovatieve producten toegevoegd.
-Deze bieden unieke voordelen voor uw bedrijfsprocessen.
-In de bijlage vindt u onze complete catalogus.
-We staan klaar om al uw vragen te beantwoorden.
-
-Met vriendelijke groet,
-Sarah`,
-
-            7: `Beste vrienden,
-
-Graag nodigen wij u uit voor ons aanstaande evenement.
-Het belooft een memorabele avond te worden met speciale gasten.
-De locatie is ons nieuwe pand aan de Waterkant 45.
-De avond begint om 19:30 uur met een welkomstdrankje.
-Laat ons weten of u kunt komen zodat we de planning kunnen maken.
-
-Vriendelijke groet,
-Thomas`
+            1: `Beste collega's,\n\nIk wil graag informeren naar de voortgang van het project.\nWe naderen de deadline en moeten zeker weten dat alles op schema ligt.\nLaat mij alsjeblieft weten of er problemen zijn waar ik bij kan helpen.\nSamen kunnen we dit project tot een succes maken.\nIk kijk uit naar jullie update.\n\nMet vriendelijke groet,\nJan`,
+            2: `Geachte heer/mevrouw,\n\nNaar aanleiding van ons telefoongesprek van vandaag stuur ik u deze bevestiging.\nWe hebben de afspraak gemaakt voor volgende week dinsdag om 14:00 uur.\nGraag ontmoet ik u op ons kantoor aan de Stationsstraat 123.\nNeem gerust uw documenten mee voor de bespreking.\nMocht u onverhoopt verhinderd zijn, laat het ons dan tijdig weten.\n\nHoogachtend,\nMaria`,
+            3: `Hallo team,\n\nHierbij de wekelijkse update van onze afdeling.\nWe hebben goede vooruitgang geboekt met de nieuwe implementatie.\nDe feedback van klanten is overwegend positief geweest.\nVolgende week focussen we op de laatste aanpassingen.\nBedankt voor jullie inzet en harde werk.\n\nMet vriendelijke groet,\nPeter`,
+            4: `Beste klant,\n\nBedankt voor uw recente bestelling bij ons bedrijf.\nUw bestelling is in behandeling en wordt momenteel verwerkt.\nU ontvangt binnen 24 uur een trackingnummer per email.\nMocht u vragen hebben, neem dan contact op met onze service afdeling.\nWe waarderen uw zaken en hopen u snel weer te mogen verwelkomen.\n\nMet vriendelijke groet,\nLisa`,
+            5: `Beste leden,\n\nDe volgende vergadering is gepland voor komende vrijdag.\nWe bespreken dan de jaarcijfers en de toekomstige plannen.\nGraag ontmoeten we u in de grote vergaderzaal om 10:00 uur.\nDe agenda en documenten zijn als bijlage toegevoegd.\nLaat ons weten als u niet aanwezig kunt zijn.\n\nMet vriendelijke groet,\nDavid`,
+            6: `Geachte relatie,\n\nHierbij bieden wij u ons nieuwe productassortiment aan.\nWe hebben verschillende innovatieve producten toegevoegd.\nDeze bieden unieke voordelen voor uw bedrijfsprocessen.\nIn de bijlage vindt u onze complete catalogus.\nWe staan klaar om al uw vragen te beantwoorden.\n\nMet vriendelijke groet,\nSarah`,
+            7: `Beste vrienden,\n\nGraag nodigen wij u uit voor ons aanstaande evenement.\nHet belooft een memorabele avond te worden met speciale gasten.\nDe locatie is ons nieuwe pand aan de Waterkant 45.\nDe avond begint om 19:30 uur met een welkomstdrankje.\nLaat ons weten of u kunt komen zodat we de planning kunnen maken.\n\nVriendelijke groet,\nThomas`
         };
 
         const defaultSentences = [
@@ -633,20 +551,44 @@ Thomas`
             "Neem gerust contact op voor meer informatie."
         ];
 
-        // Laad data van localStorage of gebruik standaard
-        let templates = JSON.parse(localStorage.getItem('emailTemplates')) || defaultTemplates;
-        let sentences = JSON.parse(localStorage.getItem('emailSentences')) || defaultSentences;
+        // REPARATIE: Verbeterde data loading
+        function loadData() {
+            try {
+                const savedTemplates = localStorage.getItem('emailTemplates');
+                const savedSentences = localStorage.getItem('emailSentences');
+                
+                if (savedTemplates) {
+                    templates = JSON.parse(savedTemplates);
+                } else {
+                    templates = {...defaultTemplates};
+                }
+                
+                if (savedSentences) {
+                    sentences = JSON.parse(savedSentences);
+                } else {
+                    sentences = [...defaultSentences];
+                }
+            } catch (error) {
+                console.log('Fout bij laden data, gebruik standaard waarden');
+                templates = {...defaultTemplates};
+                sentences = [...defaultSentences];
+            }
+        }
 
-        // Initialisatie
+        let templates, sentences;
+
+        // REPARATIE: Betere initialisatie
         document.addEventListener('DOMContentLoaded', function() {
+            loadData();
             loadSentences();
             setupDragAndDrop();
-            selectTemplate(1);
+            selectTemplate(1); // Laad eerste template direct
         });
 
-        // Laad voorbeeldzinnen in de UI
         function loadSentences() {
             const container = document.getElementById('sentencesContainer');
+            if (!container) return;
+            
             container.innerHTML = '';
             
             sentences.forEach((sentence, index) => {
@@ -659,11 +601,9 @@ Thomas`
             });
         }
 
-        // Drag and Drop functionaliteit - verbeterde versie
         function setupDragAndDrop() {
             let currentDraggedSentence = null;
 
-            // Drag start
             document.addEventListener('dragstart', function(e) {
                 if (e.target.classList.contains('sentence-item')) {
                     currentDraggedSentence = e.target.textContent;
@@ -672,7 +612,6 @@ Thomas`
                 }
             });
 
-            // Drag end
             document.addEventListener('dragend', function(e) {
                 if (e.target.classList.contains('sentence-item')) {
                     e.target.classList.remove('dragging');
@@ -682,12 +621,10 @@ Thomas`
 
             const textVak = document.getElementById('textVak');
             
-            // Drag over - verbeterde positie detectie
             textVak.addEventListener('dragover', function(e) {
                 e.preventDefault();
             });
 
-            // Drop - verbeterde insertie
             textVak.addEventListener('drop', function(e) {
                 e.preventDefault();
                 const sentence = e.dataTransfer.getData('text/plain');
@@ -698,7 +635,6 @@ Thomas`
             });
         }
 
-        // Bepaal regel positie vanaf muis
         function getLinePositionFromMouse(e) {
             const textarea = document.getElementById('textVak');
             const rect = textarea.getBoundingClientRect();
@@ -713,29 +649,26 @@ Thomas`
             return lineIndex;
         }
 
-        // Insert zin op specifieke positie
         function insertSentenceAtPosition(sentence, lineIndex) {
             const textarea = document.getElementById('textVak');
             const lines = textarea.value.split('\n');
             
-            // Zorg dat we niet buiten de grenzen gaan
             lineIndex = Math.max(0, Math.min(lineIndex, lines.length));
-            
-            // Voeg de zin toe op de gespecificeerde positie
             lines.splice(lineIndex, 0, sentence);
-            
-            // Update de textarea
             textarea.value = lines.join('\n');
         }
 
-        // Template functionaliteit
         function toggleDropdown() {
             const dropdown = document.getElementById('dropdownMenu');
             dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
         }
 
+        // REPARATIE: Zorg dat template selectie altijd werkt
         function selectTemplate(number) {
-            document.getElementById('textVak').value = templates[number];
+            const textVak = document.getElementById('textVak');
+            if (textVak && templates[number]) {
+                textVak.value = templates[number];
+            }
             document.getElementById('dropdownMenu').style.display = 'none';
         }
 
@@ -750,7 +683,6 @@ Thomas`
             document.getElementById('textVak').value = '';
         }
 
-        // Settings modal functionaliteit
         function openSettings() {
             document.getElementById('settingsModal').style.display = 'flex';
             loadSettingsData();
@@ -769,7 +701,6 @@ Thomas`
         }
 
         function loadSettingsData() {
-            // Load templates edit fields
             const templatesContainer = document.getElementById('templatesEditContainer');
             templatesContainer.innerHTML = '';
             
@@ -783,7 +714,6 @@ Thomas`
                 templatesContainer.appendChild(templateDiv);
             });
 
-            // Load sentences edit fields
             const sentencesContainer = document.getElementById('sentencesEditContainer');
             sentencesContainer.innerHTML = '';
             
@@ -799,12 +729,10 @@ Thomas`
         }
 
         function saveSettings() {
-            // Save templates
             Object.keys(templates).forEach(key => {
                 templates[key] = document.getElementById(`template-${key}`).value;
             });
 
-            // Save sentences
             sentences = [];
             for (let i = 0; i < 7; i++) {
                 const sentenceInput = document.getElementById(`sentence-${i}`);
@@ -825,7 +753,11 @@ Thomas`
             if (confirm('Weet je zeker dat je alles wilt resetten naar standaard waarden?')) {
                 templates = {...defaultTemplates};
                 sentences = [...defaultSentences];
+                localStorage.removeItem('emailTemplates');
+                localStorage.removeItem('emailSentences');
                 loadSettingsData();
+                loadSentences();
+                selectTemplate(1);
             }
         }
 
@@ -838,7 +770,6 @@ Thomas`
             }, 3000);
         }
 
-        // Close dropdown when clicking outside
         document.addEventListener('click', function(e) {
             if (!e.target.closest('.template-dropdown')) {
                 document.getElementById('dropdownMenu').style.display = 'none';
